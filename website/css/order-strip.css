@@ -1,0 +1,73 @@
+/* Phase 1 — La Voga public site: phone, walk-in (map), Uber Eats.
+   Replace https://www.ubereats.com/za with the official store URL when the manager supplies it.
+   Light theme strip */
+.order-strip {
+  background: #f7f2ea;
+  color: #1a1614;
+  padding: 0.55rem 1rem;
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(26, 22, 20, 0.08);
+}
+
+.order-strip .order-strip-inner {
+  max-width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  text-align: center;
+}
+
+.order-strip a {
+  color: #c0112a;
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.order-strip a:hover {
+  color: #d23a4f;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.order-strip .sep {
+  opacity: 0.35;
+  user-select: none;
+  color: #1a1614;
+}
+
+main > .order-strip:first-child {
+  padding-top: 5.35rem;
+}
+
+@media (max-width: 680px) {
+  main > .order-strip:first-child {
+    padding-top: 4.75rem;
+  }
+
+  .order-strip .order-strip-inner {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .order-strip .sep {
+    display: none;
+  }
+}
+
+/* Hero is split: full-bleed banner then copy — no extra top padding on the section */
+main > .order-strip:first-child + .hero {
+  padding-top: 0;
+}
+
+main > .order-strip:first-child + .page-hero,
+main > .order-strip:first-child + .hero.container {
+  padding-top: 3rem;
+}

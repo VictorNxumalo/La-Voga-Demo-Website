@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Voga | La Vama Menu</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/order-strip.css" />
+  <link rel="stylesheet" href="css/demo-mode.css" />
+  <style>
+    :root {
+      --crimson: #c0112a;
+      --ivory: #f7f2ea;
+      --charcoal: #1a1614;
+      --gold: #9c7a43;
+      --crimson-light: #d23a4f;
+      --transition: 0.3s ease;
+      --page-bg: #ffffff;
+      --surface: #f7f2ea;
+      --surface-muted: #ece6dc;
+      --border-subtle: rgba(26, 22, 20, 0.1);
+      --text-muted: rgba(26, 22, 20, 0.72);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--page-bg);
+      color: var(--charcoal);
+      font-family: "Jost", sans-serif;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 300; color: var(--charcoal); }
+    .script { font-family: "Great Vibes", cursive; font-weight: 400; letter-spacing: 0; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+    .site-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between; padding: 1rem 0;
+    }
+    .brand { display: flex; align-items: center; gap: 0.8rem; color: var(--charcoal); text-decoration: none; }
+    .brand-medallion {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--crimson);
+      display: grid; place-items: center; border: 1px solid rgba(192, 17, 42, 0.35); color: var(--ivory);
+    }
+    .brand-text { font-family: "Great Vibes", cursive; font-size: 1.7rem; }
+    .nav-links { display: flex; gap: 1.8rem; align-items: center; }
+    .nav-links a, .mobile-menu a {
+      color: var(--charcoal); text-decoration: none; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover, .mobile-menu a:hover, .nav-links a.active { color: var(--crimson-light); }
+    .ghost-btn {
+      border: 1px solid var(--charcoal); color: var(--charcoal); text-decoration: none; text-transform: uppercase;
+      letter-spacing: 0.18em; font-size: 0.69rem; padding: 0.68rem 1.3rem;
+    }
+    .ghost-btn:hover { border-color: var(--crimson-light); color: var(--crimson-light); }
+    .menu-toggle { display: none; width: 38px; height: 38px; background: transparent; border: 0; color: var(--charcoal); }
+    .menu-toggle span { display: block; width: 22px; height: 1px; margin: 5px auto; background: var(--charcoal); }
+    .mobile-menu {
+      position: fixed; inset: 0; background: rgba(255, 255, 255, 0.98); z-index: 45;
+      display: grid; place-items: center; opacity: 0; visibility: hidden; transition: all var(--transition);
+    }
+    .mobile-menu.open { opacity: 1; visibility: visible; }
+    .mobile-menu nav { display: grid; gap: 1.4rem; text-align: center; }
+    .page-hero { padding: 7rem 0 4rem; border-bottom: 1px solid var(--border-subtle); }
+    .kicker { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.7rem; color: var(--gold); margin-bottom: 0.8rem; }
+    .page-hero h1 { font-size: clamp(3rem, 9vw, 6rem); margin-bottom: 0.8rem; }
+    .page-hero p { max-width: 640px; color: var(--text-muted); }
+    .menu-section { padding: 4rem 0 2rem; }
+    .section-title { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 1.6rem; }
+    .menu-list { display: grid; gap: 0.7rem; }
+    .menu-row {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: baseline;
+      border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.8rem;
+    }
+    .menu-no { color: var(--crimson); font-size: 0.73rem; letter-spacing: 0.2em; }
+    .menu-name { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; color: var(--charcoal); }
+    .menu-desc { color: var(--text-muted); font-size: 0.84rem; margin-top: 0.1rem; }
+    .menu-price {
+      font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--gold); font-size: 1.1rem;
+      white-space: nowrap;
+    }
+    .cta-band {
+      margin-top: 4rem; padding: 2rem 0; background: var(--crimson); text-align: center;
+      text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.72rem; color: var(--ivory);
+    }
+    .cta-band a { color: var(--ivory); text-decoration: none; border-bottom: 1px solid rgba(247, 242, 234, 0.8); }
+    footer {
+      border-top: 1px solid var(--border-subtle); padding: 2rem 4vw; display: flex; justify-content: space-between;
+      font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted);
+      background: var(--surface);
+    }
+    @media (max-width: 900px) {
+      .nav-links, .ghost-btn { display: none; }
+      .menu-toggle { display: block; }
+      .menu-row { grid-template-columns: auto 1fr; }
+      .menu-price { grid-column: 2 / 3; }
+    }
+    @media (max-width: 640px) {
+      footer { flex-direction: column; gap: 0.8rem; }
+      .customer-grid { grid-template-columns: 1fr; }
+    }
+
+    .lavama-hero {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .lavama-slip {
+      margin-top: 2rem;
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(192, 17, 42, 0.35);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .lavama-slip h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.5rem;
+    }
+    .lavama-slip .sub {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .customer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2rem;
+      max-width: 640px;
+    }
+    .customer-grid label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .customer-grid input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(26, 22, 20, 0.28);
+      background: transparent;
+      color: var(--charcoal);
+      font-family: "Jost", sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0 0.55rem;
+      outline: none;
+    }
+    .customer-grid input:focus {
+      border-bottom-color: var(--crimson);
+    }
+    .size-note {
+      text-align: right;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .menu-price .reg { opacity: 0.85; margin-right: 0.35rem; }
+    .menu-price .sep { opacity: 0.45; margin: 0 0.2rem; font-style: normal; }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <div class="brand-medallion script">L</div>
+        <span class="brand-text">La Voga</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="story.html">Story</a>
+        <a class="active" href="menu.html">Menu</a>
+        <a href="reservations.html">Reserve</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="ghost-btn" href="#" data-demo-action="reservation">Book a Table</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="mobile-menu" id="mobile-menu">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="story.html">Story</a>
+      <a href="menu.html">Menu</a>
+      <a href="reservations.html">Reserve</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="order-strip" role="navigation" aria-label="How to order">
+      <div class="order-strip-inner">
+        <a href="tel:0108254627">Phone · 010&nbsp;825&nbsp;4627</a>
+        <span class="sep">|</span>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=7785%20Sotho%20Street%2C%20Tsakane%2C%201550%2C%20South%20Africa"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Walk-in · Map</a
+        >
+        <span class="sep">|</span>
+        <a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+      </div>
+    </div>
+
+    <section class="page-hero lavama-hero">
+      <div class="container">
+        <p class="kicker">Signature Kota Selection</p>
+        <h1 class="script">La Vama</h1>
+        <p>
+          Build your kota your way — premium fillings, bold Gauteng flavour, and the La Voga standard
+          of quality. Prices show regular and medium where both apply (ask at the counter for sizes).
+        </p>
+
+        <div class="lavama-slip">
+          <h2>Order slip</h2>
+          <p class="sub">Optional — for takeaway or phone orders</p>
+          <p class="demo-form-hint">Preview only — order by phone for now.</p>
+          <div class="customer-grid">
+            <div>
+              <label for="customer-name">Customer name</label>
+              <input id="customer-name" name="customer-name" type="text" autocomplete="name" readonly data-demo-input aria-readonly="true" />
+            </div>
+            <div>
+              <label for="customer-cell">Cellphone</label>
+              <input id="customer-cell" name="customer-cell" type="tel" autocomplete="tel" readonly data-demo-input aria-readonly="true" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section container">
+      <p class="size-note">Medium kota · Regular / Medium price</p>
+      <h2 class="section-title">La Vama menu</h2>
+      <div class="menu-list">
+        <article class="menu-row">
+          <span class="menu-no">01</span>
+          <div>
+            <h3 class="menu-name">The Voga</h3>
+            <p class="menu-desc">Bacon, avocado, bell peppers &amp; feta</p>
+          </div>
+          <span class="menu-price"><span class="reg">R120</span><span class="sep">·</span>R90</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">02</span>
+          <div>
+            <h3 class="menu-name">Something Salmon</h3>
+            <p class="menu-desc">Salmon, bell peppers &amp; avocado</p>
+          </div>
+          <span class="menu-price"><span class="reg">R150</span><span class="sep">·</span>R120</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">03</span>
+          <div>
+            <h3 class="menu-name">Voga Pepperoni</h3>
+            <p class="menu-desc">Pepperoni, feta &amp; avocado</p>
+          </div>
+          <span class="menu-price"><span class="reg">R120</span><span class="sep">·</span>R90</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">04</span>
+          <div>
+            <h3 class="menu-name">Roni</h3>
+            <p class="menu-desc">Pepperoni, feta &amp; gherkins</p>
+          </div>
+          <span class="menu-price"><span class="reg">R120</span><span class="sep">·</span>R90</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">05</span>
+          <div>
+            <h3 class="menu-name">Cheese &amp; Tomato</h3>
+            <p class="menu-desc">Tomato base, mozzarella-style cheese &amp; herbs</p>
+          </div>
+          <span class="menu-price"><span class="reg">R100</span><span class="sep">·</span>R80</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">06</span>
+          <div>
+            <h3 class="menu-name">Chicken Mayo</h3>
+            <p class="menu-desc">Chicken mayo, cheddar cheese &amp; avocado</p>
+          </div>
+          <span class="menu-price"><span class="reg">R140</span><span class="sep">·</span>R110</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">07</span>
+          <div>
+            <h3 class="menu-name">The Light</h3>
+            <p class="menu-desc">Salmon &amp; rocket</p>
+          </div>
+          <span class="menu-price"><span class="reg">R120</span><span class="sep">·</span>R90</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">08</span>
+          <div>
+            <h3 class="menu-name">Sala</h3>
+            <p class="menu-desc">Salami, mushrooms, olives &amp; cheese</p>
+          </div>
+          <span class="menu-price">Ask at counter</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">09</span>
+          <div>
+            <h3 class="menu-name">Hawaiian</h3>
+            <p class="menu-desc">Ham &amp; pineapple</p>
+          </div>
+          <span class="menu-price"><span class="reg">R120</span><span class="sep">·</span>R80</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">10</span>
+          <div>
+            <h3 class="menu-name">Jalapeño</h3>
+            <p class="menu-desc">Mince, jalapeño &amp; cheddar cheese</p>
+          </div>
+          <span class="menu-price">R140</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">11</span>
+          <div>
+            <h3 class="menu-name">Mexicano</h3>
+            <p class="menu-desc">Mince, green pepper, onions, garlic &amp; chilli</p>
+          </div>
+          <span class="menu-price"><span class="reg">R135</span><span class="sep">·</span>R106</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">12</span>
+          <div>
+            <h3 class="menu-name">The Reg</h3>
+            <p class="menu-desc">Ham &amp; mushrooms</p>
+          </div>
+          <span class="menu-price">R125</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">13</span>
+          <div>
+            <h3 class="menu-name">Sweet Chilli Chicken</h3>
+            <p class="menu-desc">Sweet chilli chicken, feta &amp; bell peppers</p>
+          </div>
+          <span class="menu-price"><span class="reg">R130</span><span class="sep">·</span>R100</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">14</span>
+          <div>
+            <h3 class="menu-name">Mushroomed Chick</h3>
+            <p class="menu-desc">Chicken, mushrooms &amp; caramelised onions</p>
+          </div>
+          <span class="menu-price"><span class="reg">R125</span><span class="sep">·</span>R95</span>
+        </article>
+        <article class="menu-row">
+          <span class="menu-no">15</span>
+          <div>
+            <h3 class="menu-name">Tropicana Bacon &amp; Banana</h3>
+            <p class="menu-desc">Bacon &amp; banana</p>
+          </div>
+          <span class="menu-price">R121</span>
+        </article>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      Order:
+      <a href="tel:0108254627">010&nbsp;825&nbsp;4627</a>
+      · walk-ins
+      ·
+      <a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+      ·
+      <a href="reservations.html">Big groups / events</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>La Voga Restaurant</span>
+    <span>Tsakane · Kotas &amp; more</span>
+    <span>&copy; 2026 La Voga</span>
+  </footer>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/demo-mode.js"></script>
+  <script src="js/site-links.js"></script>
+  <script>
+    const toggleButton = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    toggleButton?.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>

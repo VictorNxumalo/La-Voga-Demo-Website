@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Voga | Contact</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/order-strip.css" />
+  <link rel="stylesheet" href="css/demo-mode.css" />
+  <style>
+    :root {
+      --crimson: #c0112a;
+      --ivory: #f7f2ea;
+      --charcoal: #1a1614;
+      --gold: #9c7a43;
+      --crimson-light: #d23a4f;
+      --page-bg: #ffffff;
+      --surface: #f7f2ea;
+      --border-subtle: rgba(26, 22, 20, 0.1);
+      --text-muted: rgba(26, 22, 20, 0.72);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--page-bg);
+      color: var(--charcoal);
+      font-family: "Jost", sans-serif;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 300; color: var(--charcoal); }
+    .script { font-family: "Great Vibes", cursive; letter-spacing: 0; }
+    .container { width: min(1150px, 92%); margin: 0 auto; }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; color: var(--charcoal); text-decoration: none; }
+    .brand-medallion {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(192, 17, 42, 0.35);
+      color: var(--ivory);
+    }
+    .brand-text { font-family: "Great Vibes", cursive; font-size: 1.7rem; }
+    .nav-links { display: flex; gap: 1.7rem; }
+    .nav-links a {
+      color: var(--charcoal);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.72rem;
+    }
+    .nav-links a.active,
+    .nav-links a:hover { color: var(--crimson-light); }
+    .hero { padding: 6.1rem 0 3rem; border-bottom: 1px solid var(--border-subtle); }
+    .kicker { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.7rem; color: var(--gold); margin-bottom: 0.8rem; }
+    .hero h1 { font-size: clamp(3rem, 9vw, 5.5rem); }
+    .hero p { max-width: 640px; color: var(--text-muted); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 63vh; }
+    .info { background: var(--crimson); padding: 3.8rem 4.5vw; color: var(--ivory); }
+    .info h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 1rem; color: var(--ivory); }
+    .detail-grid { display: grid; gap: 1rem; }
+    .detail-item h3 { font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--ivory); }
+    .detail-item p { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(247, 242, 234, 0.92); }
+    .form-wrap { background: var(--page-bg); color: var(--charcoal); padding: 3.8rem 5.4vw; border-left: 1px solid var(--border-subtle); }
+    .form-wrap .script { color: var(--crimson); font-size: 2.8rem; }
+    .form-wrap h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    form { max-width: 520px; display: grid; gap: 1rem; }
+    label { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.63rem; color: rgba(26, 22, 20, 0.72); }
+    input,
+    textarea {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(26, 22, 20, 0.34);
+      background: transparent;
+      padding: 0.35rem 0 0.52rem;
+      font-family: "Jost", sans-serif;
+      font-weight: 300;
+      outline: none;
+      color: var(--charcoal);
+    }
+    input:focus,
+    textarea:focus { border-bottom-color: var(--crimson); }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+      width: fit-content;
+      background: transparent;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 0.8rem 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.64rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--crimson); color: var(--crimson); }
+    .feedback { font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; min-height: 1rem; }
+    .feedback.success { color: var(--gold); }
+    .feedback.error { color: var(--crimson); }
+    .map-band { padding: 2.1rem 0 2.8rem; }
+    .map-placeholder { border: 1px solid var(--border-subtle); padding: 2rem; text-align: left; background: var(--surface); }
+    .map-placeholder h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .map-placeholder p { color: var(--text-muted); max-width: 70ch; }
+    .map-embed { margin-top: 1.2rem; border: 1px solid var(--border-subtle); overflow: hidden; }
+    .map-embed iframe { width: 100%; height: min(320px, 50vh); border: 0; display: block; }
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 4vw;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-wrap { border-left: 0; border-top: 1px solid var(--border-subtle); }
+    }
+    @media (max-width: 640px) {
+      footer { flex-direction: column; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><div class="brand-medallion script">L</div><span class="brand-text">La Voga</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="story.html">Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reserve</a>
+        <a class="active" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="order-strip" role="navigation" aria-label="How to order">
+      <div class="order-strip-inner">
+        <a href="tel:0108254627">Phone · 010&nbsp;825&nbsp;4627</a>
+        <span class="sep">|</span>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=7785%20Sotho%20Street%2C%20Tsakane%2C%201550%2C%20South%20Africa"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Walk-in · Map</a
+        >
+        <span class="sep">|</span>
+        <a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+      </div>
+    </div>
+
+    <section class="hero container">
+      <p class="kicker">La Voga · Tsakane</p>
+      <h1 class="script">Contact</h1>
+      <p>Call, email, or pull through to Sotho Street — for orders, events, or anything you need from the La Voga team.</p>
+    </section>
+
+    <section class="contact-layout">
+      <aside class="info">
+        <h2>Reach Us</h2>
+        <div class="detail-grid">
+          <article class="detail-item"><h3>Phone</h3><p>010 825 4627</p></article>
+          <article class="detail-item"><h3>Email</h3><p>info@lavoga.co.za</p></article>
+          <article class="detail-item"><h3>Address</h3><p>7785 Sotho Street, Tsakane, South Africa, 1550</p></article>
+          <article class="detail-item"><h3>Uber Eats</h3><p>Delivery · search La Voga Tsakane in the app</p></article>
+        </div>
+      </aside>
+      <article class="form-wrap">
+        <span class="script">Let's Talk</span>
+        <h2>Send an Inquiry</h2>
+        <form id="contact-form" data-demo-form="contact">
+          <div><label for="name">Name</label><input id="name" type="text" required /></div>
+          <div><label for="email">Email</label><input id="email" type="email" required /></div>
+          <div><label for="subject">Subject</label><input id="subject" type="text" required /></div>
+          <div><label for="message">Message</label><textarea id="message" required></textarea></div>
+          <button type="submit">Send Message</button>
+          <p class="demo-form-hint">Preview only — messages are not sent until launch.</p>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <section class="map-band container">
+      <article class="map-placeholder">
+        <h3>Find us</h3>
+        <p>
+          We are on Sotho Street in Tsakane (1550). Street parking nearby. Order by phone, walk in,
+          or on Uber Eats — call ahead if you need a large order ready for collection.
+        </p>
+        <div class="map-embed">
+          <iframe
+            title="La Voga on Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=7785+Sotho+Street,+Tsakane,+1550,+South+Africa&amp;output=embed"
+          ></iframe>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer><span>La Voga Restaurant</span><span>Contact</span><span>&copy; 2026 La Voga</span></footer>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/demo-mode.js"></script>
+  <script src="js/site-links.js"></script>
+  <script src="js/site-forms.js"></script>
+  <script>
+    LaVogaForms.bindContactForm("contact-form", "feedback");
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.next
+node_modules
+.env.local
+.env
+*.log
+coverage
+dist
+
+# TypeScript incremental
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

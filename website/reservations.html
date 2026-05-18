@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Voga | Reservations</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/order-strip.css" />
+  <link rel="stylesheet" href="css/demo-mode.css" />
+  <style>
+    :root {
+      --crimson: #c0112a;
+      --ivory: #f7f2ea;
+      --charcoal: #1a1614;
+      --gold: #9c7a43;
+      --crimson-light: #d23a4f;
+      --transition: 0.3s ease;
+      --page-bg: #ffffff;
+      --surface: #f7f2ea;
+      --border-subtle: rgba(26, 22, 20, 0.1);
+      --text-muted: rgba(26, 22, 20, 0.72);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--page-bg);
+      color: var(--charcoal);
+      font-family: "Jost", sans-serif;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 300; color: var(--charcoal); }
+    .script { font-family: "Great Vibes", cursive; letter-spacing: 0; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    .brand { display: flex; gap: 0.8rem; align-items: center; color: var(--charcoal); text-decoration: none; }
+    .brand-medallion {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(192, 17, 42, 0.35);
+      color: var(--ivory);
+    }
+    .brand-text { font-family: "Great Vibes", cursive; font-size: 1.7rem; }
+    .nav-links { display: flex; gap: 1.7rem; }
+    .nav-links a {
+      color: var(--charcoal);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.72rem;
+    }
+    .nav-links a.active,
+    .nav-links a:hover { color: var(--crimson-light); }
+    .ghost-btn {
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 0.66rem 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.68rem;
+    }
+    .ghost-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+    .hero { padding: 6.4rem 0 3.2rem; border-bottom: 1px solid var(--border-subtle); }
+    .kicker { text-transform: uppercase; color: var(--gold); font-size: 0.7rem; letter-spacing: 0.25em; margin-bottom: 0.8rem; }
+    .hero h1 { font-size: clamp(3rem, 9vw, 5.7rem); }
+    .hero p { max-width: 670px; color: var(--text-muted); }
+    .reservation-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; min-height: 66vh; }
+    .left { background: var(--crimson); padding: 4.4rem 5vw; color: var(--ivory); }
+    .left h2 { font-size: clamp(2rem, 5vw, 3.6rem); margin-bottom: 1rem; color: var(--ivory); }
+    .left p { max-width: 35ch; margin-bottom: 1.2rem; color: rgba(247, 242, 234, 0.92); }
+    .left ul { list-style: none; display: grid; gap: 0.7rem; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.16em; color: rgba(247, 242, 234, 0.95); }
+    .right { background: var(--page-bg); color: var(--charcoal); padding: 4.4rem 6vw; border-left: 1px solid var(--border-subtle); }
+    .right .script { color: var(--crimson); font-size: clamp(2.2rem, 5vw, 3.6rem); }
+    .right h3 { font-size: clamp(1.8rem, 4vw, 2.9rem); margin-bottom: 1rem; }
+    .reservation-form { max-width: 540px; display: grid; gap: 1rem; }
+    .reservation-form label { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.63rem; color: rgba(26, 22, 20, 0.72); }
+    .reservation-form input,
+    .reservation-form textarea,
+    .reservation-form select {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(26, 22, 20, 0.35);
+      padding: 0.35rem 0 0.52rem;
+      background: transparent;
+      color: var(--charcoal);
+      font-family: "Jost", sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.07em;
+      outline: none;
+    }
+    .reservation-form input:focus,
+    .reservation-form textarea:focus,
+    .reservation-form select:focus { border-bottom-color: var(--crimson); }
+    .reservation-form textarea { min-height: 92px; resize: vertical; }
+    .reservation-form button {
+      width: fit-content;
+      background: transparent;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 0.78rem 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.64rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .reservation-form button:hover { border-color: var(--crimson); color: var(--crimson); }
+    .feedback { font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; min-height: 1rem; }
+    .feedback.success { color: var(--gold); }
+    .feedback.error { color: var(--crimson); }
+    .policy { padding: 2.2rem 0 3rem; background: var(--surface); }
+    .policy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .policy-item { border: 1px solid var(--border-subtle); padding: 1.2rem; background: var(--page-bg); }
+    .policy-item h4 { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 300; margin-bottom: 0.4rem; color: var(--charcoal); }
+    .policy-item p { color: var(--text-muted); font-size: 0.84rem; }
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 4vw;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .reservation-layout { grid-template-columns: 1fr; }
+      .right { border-left: 0; border-top: 1px solid var(--border-subtle); }
+      .policy-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      footer { flex-direction: column; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><div class="brand-medallion script">L</div><span class="brand-text">La Voga</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="story.html">Story</a>
+        <a href="menu.html">Menu</a>
+        <a class="active" href="reservations.html">Reserve</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="ghost-btn" href="menu.html">View Menu</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="order-strip" role="navigation" aria-label="How to order">
+      <div class="order-strip-inner">
+        <a href="tel:0108254627">Phone · 010&nbsp;825&nbsp;4627</a>
+        <span class="sep">|</span>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=7785%20Sotho%20Street%2C%20Tsakane%2C%201550%2C%20South%20Africa"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Walk-in · Map</a
+        >
+        <span class="sep">|</span>
+        <a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+      </div>
+    </div>
+
+    <section class="hero container">
+      <p class="kicker">Tables &amp; events</p>
+      <h1 class="script">Reservations</h1>
+      <p>Most guests order by phone, walk in to Sotho Street, or use Uber Eats — use this form for big tables, events, or if you want us to call you back.</p>
+    </section>
+
+    <section class="reservation-layout">
+      <aside class="left">
+        <h2>Reservation Desk</h2>
+        <p>For groups, events, or special requests, drop your details — we will confirm by phone or email.</p>
+        <ul>
+          <li><a href="tel:0108254627" style="color:inherit;text-decoration:none">010 825 4627 · phone orders</a></li>
+          <li>info@lavoga.co.za</li>
+          <li>Always open</li>
+          <li>7785 Sotho Street, Tsakane, 1550</li>
+          <li><a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Uber Eats delivery</a></li>
+        </ul>
+      </aside>
+      <article class="right">
+        <span class="script">Book Your Evening</span>
+        <h3>Request a Table</h3>
+        <form class="reservation-form" id="reservation-form" data-demo-form="reservation">
+          <div><label for="name">Full Name</label><input id="name" type="text" required /></div>
+          <div><label for="email">Email</label><input id="email" type="email" required /></div>
+          <div><label for="phone">Phone</label><input id="phone" type="tel" required /></div>
+          <div><label for="time">Date & Time</label><input id="time" type="datetime-local" required /></div>
+          <div><label for="guests">Guests</label><select id="guests" required><option value="">Select guests</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
+          <div><label for="note">Special Notes</label><textarea id="note"></textarea></div>
+          <button type="submit">Submit Request</button>
+          <p class="demo-form-hint">Preview only — table requests are not processed until launch.</p>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <section class="policy container">
+      <div class="policy-grid">
+        <article class="policy-item"><h4>Arrival Window</h4><p>We hold all tables for 15 minutes from your reserved time.</p></article>
+        <article class="policy-item"><h4>Dress Code</h4><p>Come comfortable — neat, respectful, ready to eat.</p></article>
+        <article class="policy-item"><h4>Big Orders</h4><p>Large groups and events — tell us your headcount and we will line up the kitchen.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>La Voga Restaurant</span><span>Reservations</span><span>&copy; 2026 La Voga</span></footer>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/demo-mode.js"></script>
+  <script src="js/site-links.js"></script>
+  <script src="js/site-forms.js"></script>
+  <script>
+    LaVogaForms.bindReservationForm("reservation-form", "feedback");
+  </script>
+</body>
+</html>

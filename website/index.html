@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Voga | Tsakane</title>
+  <meta
+    name="description"
+    content="La Voga — kotas, grills, and flavour-forward plates in Tsakane, Gauteng. Bold crimson brand, local heart."
+  />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="La Voga | Tsakane" />
+  <meta
+    property="og:description"
+    content="Loaded kotas and grills on Sotho Street, Tsakane. Order by phone, walk in, or Uber Eats."
+  />
+  <meta property="og:image" content="images/hero-la-voga.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/order-strip.css" />
+  <link rel="stylesheet" href="css/demo-mode.css" />
+  <style>
+    :root {
+      --crimson: #c0112a;
+      --ivory: #f7f2ea;
+      --charcoal: #1a1614;
+      --gold: #9c7a43;
+      --crimson-light: #d23a4f;
+      --transition: 0.3s ease;
+      --page-bg: #ffffff;
+      --surface: #f7f2ea;
+      --surface-muted: #ece6dc;
+      --border-subtle: rgba(26, 22, 20, 0.1);
+      --text-muted: rgba(26, 22, 20, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--page-bg);
+      color: var(--charcoal);
+      font-family: "Jost", sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    h2,
+    h3,
+    .serif {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+
+    .script {
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    a,
+    button,
+    input,
+    textarea {
+      transition: all var(--transition);
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .announcement {
+      background: var(--crimson);
+      color: var(--ivory);
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.7rem 1rem;
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: var(--charcoal);
+    }
+
+    .brand-medallion {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      border: 1px solid rgba(192, 17, 42, 0.35);
+      color: var(--ivory);
+    }
+
+    .brand-text {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.7rem;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.1rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--charcoal);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson-light);
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      padding: 0.7rem 1.4rem;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--crimson-light);
+      color: var(--crimson-light);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: var(--charcoal);
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      margin: 5px auto;
+      background: var(--charcoal);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 95;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu nav {
+      display: grid;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .mobile-menu a {
+      color: var(--charcoal);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-size: 0.86rem;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--crimson-light);
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      background: #1a1614;
+    }
+
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      background: #1a1614;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: clamp(240px, min(52vw, 58vh), 620px);
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-body {
+      position: relative;
+      background: var(--page-bg);
+      padding: clamp(2rem, 5vw, 3.75rem) 0 clamp(3.5rem, 9vw, 6.75rem);
+    }
+
+    .hero-body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231a1614' stroke-width='0.6' stroke-opacity='0.18'%3E%3Ccircle cx='10' cy='18' r='1.2'/%3E%3Ccircle cx='84' cy='30' r='0.9'/%3E%3Ccircle cx='44' cy='84' r='1'/%3E%3Ccircle cx='102' cy='98' r='1.1'/%3E%3Ccircle cx='16' cy='70' r='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 9vw, 8.4rem);
+      color: var(--charcoal);
+      margin-left: -0.2rem;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin: 1.4rem 0 2.2rem 0.8rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-note {
+      color: var(--gold);
+      margin-left: 0.8rem;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+    }
+
+    .hero-channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 0.85rem;
+      margin: 1.35rem 0 0 0.8rem;
+      align-items: center;
+    }
+
+    .hero-channel {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(26, 22, 20, 0.22);
+      color: var(--charcoal);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.6rem;
+      padding: 0.55rem 0.95rem;
+    }
+
+    .hero-channel:hover {
+      border-color: var(--crimson-light);
+      color: var(--crimson-light);
+    }
+
+    .hero-channel-note {
+      margin: 0.75rem 0 0 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      max-width: 34rem;
+      line-height: 1.55;
+    }
+
+    .medallion-wrap {
+      justify-self: end;
+      position: relative;
+      width: min(46vw, 430px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .medallion-ring {
+      position: absolute;
+      inset: 0;
+      border: 1px dashed rgba(192, 17, 42, 0.35);
+      border-radius: 50%;
+      animation: rotateRing 26s linear infinite;
+    }
+
+    .hero-medallion {
+      width: 75%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1.8rem;
+      color: var(--ivory);
+    }
+
+    .hero-medallion .script {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      color: var(--ivory);
+    }
+
+    .hero-medallion span {
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.62rem;
+      display: block;
+      color: rgba(247, 242, 234, 0.95);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 1.35rem;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      font-size: 0.63rem;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .scroll-indicator .line {
+      width: 1px;
+      height: 56px;
+      background: rgba(26, 22, 20, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-indicator .line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -42px;
+      width: 1px;
+      height: 42px;
+      background: var(--crimson);
+      animation: scrollLine 2.2s infinite;
+    }
+
+    .our-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 76vh;
+      position: relative;
+    }
+
+    .our-story::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%231a1614' stroke-width='0.6' stroke-opacity='0.15'%3E%3Cpath d='M4 28h8M72 92h10M104 34h7M24 112h6M126 78h7'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .story-visual {
+      background: var(--surface-muted);
+      padding: 5.5rem 8vw 4.5rem 6vw;
+      display: flex;
+      align-items: end;
+      position: relative;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .story-visual::before {
+      content: "Tsakane · Gauteng";
+      position: absolute;
+      top: 3.2rem;
+      left: 6vw;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .story-visual p {
+      max-width: 360px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .story-content {
+      background: var(--page-bg);
+      color: var(--charcoal);
+      padding: 6rem 9vw 5rem 7vw;
+    }
+
+    .story-content h2 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 1.2rem;
+    }
+
+    .story-content .script {
+      color: var(--crimson);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .story-content p {
+      max-width: 520px;
+      color: rgba(26, 22, 20, 0.82);
+      margin-bottom: 1.1rem;
+    }
+
+    .menu-preview {
+      background: var(--surface);
+      padding: 6.6rem 0 6rem;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .menu-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 2.6rem;
+    }
+
+    .menu-header h2 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+    }
+
+    .menu-header p {
+      max-width: 380px;
+      text-align: right;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .menu-item {
+      border: 1px solid var(--border-subtle);
+      padding: 1.4rem 1.2rem 1.6rem;
+      min-height: 190px;
+      background: var(--page-bg);
+    }
+
+    .menu-item:hover {
+      background: var(--surface);
+      border-color: rgba(192, 17, 42, 0.22);
+    }
+
+    .menu-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .menu-number {
+      color: var(--crimson);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+    }
+
+    .menu-item h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.45rem;
+      color: var(--charcoal);
+    }
+
+    .menu-item p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      max-width: 32ch;
+    }
+
+    .price {
+      margin-top: 1.1rem;
+      color: var(--gold);
+      font-style: italic;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.07em;
+    }
+
+    .reservation {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      min-height: 76vh;
+    }
+
+    .reservation-left {
+      background: var(--crimson);
+      padding: 6rem 6vw 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .reservation-left h2 {
+      font-size: clamp(2.2rem, 4.7vw, 4rem);
+      margin-bottom: 1rem;
+      color: var(--ivory);
+    }
+
+    .reservation-left p {
+      max-width: 350px;
+      color: rgba(247, 242, 234, 0.92);
+      margin-bottom: 1.4rem;
+      font-size: 0.93rem;
+    }
+
+    .contact-lines {
+      display: grid;
+      gap: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.74rem;
+    }
+
+    .contact-lines span {
+      color: rgba(247, 242, 234, 0.95);
+    }
+
+    .reservation-right {
+      background: var(--page-bg);
+      color: var(--charcoal);
+      padding: 6rem 8vw 5rem 7vw;
+    }
+
+    .reservation-right .script {
+      color: var(--crimson);
+      font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+      display: inline-block;
+      margin-bottom: 0.7rem;
+    }
+
+    .reservation-right h3 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      margin-bottom: 1.4rem;
+    }
+
+    .reservation-form {
+      max-width: 500px;
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .reservation-form label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.66rem;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: rgba(26, 22, 20, 0.7);
+    }
+
+    .reservation-form input,
+    .reservation-form textarea {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(26, 22, 20, 0.34);
+      padding: 0.35rem 0 0.55rem;
+      font-family: "Jost", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      background: transparent;
+      color: var(--charcoal);
+      letter-spacing: 0.08em;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .reservation-form input:focus,
+    .reservation-form textarea:focus {
+      border-bottom-color: var(--crimson);
+    }
+
+    .reservation-form textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .reservation-form button {
+      margin-top: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 0.82rem 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.66rem;
+      cursor: pointer;
+      width: fit-content;
+      min-width: 170px;
+    }
+
+    .reservation-form button:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .form-feedback {
+      min-height: 1.2rem;
+      margin-top: 0.25rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .form-feedback.success {
+      color: var(--gold);
+    }
+
+    .form-feedback.error {
+      color: var(--crimson);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.2rem 4vw 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .fade-up.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .parallax-layer {
+      will-change: transform;
+    }
+
+    @keyframes rotateRing {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes scrollLine {
+      0% {
+        top: -42px;
+      }
+      100% {
+        top: 56px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .ghost-btn {
+        display: none;
+      }
+
+      .hero-grid,
+      .our-story,
+      .reservation {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 2.3rem;
+      }
+
+      .medallion-wrap {
+        justify-self: start;
+        width: min(78vw, 420px);
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .menu-header {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-header p {
+        text-align: left;
+      }
+
+      .story-visual,
+      .story-content,
+      .reservation-left,
+      .reservation-right {
+        padding: 4.2rem 7vw;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 22vw, 4.6rem);
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <div class="brand-medallion script">L</div>
+        <span class="brand-text">La Voga</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="story.html">Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reserve</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <a class="ghost-btn" href="#" data-demo-action="reservation">Book a Table</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="story.html">Story</a>
+      <a href="menu.html">Menu</a>
+      <a href="reservations.html">Reserve</a>
+      <a href="contact.html">Contact</a>
+      <a href="#" data-demo-action="reservation">Book a Table</a>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <div class="order-strip" role="navigation" aria-label="How to order">
+      <div class="order-strip-inner">
+        <a href="tel:0108254627">Phone · 010&nbsp;825&nbsp;4627</a>
+        <span class="sep">|</span>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=7785%20Sotho%20Street%2C%20Tsakane%2C%201550%2C%20South%20Africa"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Walk-in · Map</a
+        >
+        <span class="sep">|</span>
+        <a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+      </div>
+    </div>
+
+    <section class="hero" id="hero">
+      <div class="hero-banner">
+        <img
+          src="images/hero-la-voga.png"
+          alt="La Voga — kota and grill restaurant, Tsakane"
+          width="1600"
+          height="900"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="hero-body">
+        <div class="container hero-grid">
+          <div>
+            <p class="hero-kicker fade-up">Kota &amp; Grill · Tsakane</p>
+            <h1 class="script fade-up">La Voga</h1>
+            <p class="hero-copy fade-up">
+              La Voga is a South African kitchen with a crimson heart — loaded kotas, generous fillings,
+              and the kind of flavour Tsakane comes back for. Pull up a chair, bring the crew, eat proper.
+            </p>
+            <p class="hero-note fade-up">7785 Sotho Street, Tsakane · 1550</p>
+            <div class="hero-channels fade-up">
+              <a class="hero-channel" href="tel:0108254627">Phone order · 010&nbsp;825&nbsp;4627</a>
+              <a
+                class="hero-channel"
+                href="https://www.google.com/maps/search/?api=1&amp;query=7785%20Sotho%20Street%2C%20Tsakane%2C%201550%2C%20South%20Africa"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Walk-in · Directions</a
+              >
+              <!-- Replace href with your official Uber Eats store URL when La Voga supplies it -->
+              <a
+                class="hero-channel"
+                id="ubereats-store-link"
+                href="https://www.ubereats.com/za"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Uber Eats</a
+              >
+            </div>
+            <p class="hero-channel-note fade-up">
+              Order by phone, walk in to Sotho Street, or get delivery on Uber Eats — search
+              <strong>La Voga</strong> in the app; we can add your exact store link on the site before go-live.
+            </p>
+          </div>
+
+          <div class="medallion-wrap fade-up" aria-hidden="true">
+            <div class="medallion-ring"></div>
+            <div class="hero-medallion">
+              <div>
+                <p class="script">La Voga</p>
+                <span>Tsakane&apos;s Own</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-indicator" href="#story">
+          <span>Scroll</span>
+          <span class="line"></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="announcement">La Vama menu · Kotas, grills &amp; more — ask for today&apos;s specials</div>
+
+    <section class="our-story parallax-layer reveal-on-scroll" id="story" data-parallax-speed="0.04">
+      <aside class="story-visual">
+        <p class="reveal-on-scroll">
+          We are here for the regulars, the first-timers, and everyone who believes a kota should
+          slap with flavour — every single time.
+        </p>
+      </aside>
+      <article class="story-content reveal-on-scroll">
+        <span class="script reveal-on-scroll">Our Story</span>
+        <h2 class="reveal-on-scroll">Rooted in Tsakane</h2>
+        <p class="reveal-on-scroll">
+          La Voga grew from the rhythm of kasi kitchens — heat, hustle, and plates that need to hit
+          the table tasting right. We take pride in quality ingredients, generous portions, and
+          service that greets you like family.
+        </p>
+        <p class="reveal-on-scroll">
+          Whether you&apos;re grabbing a quick kota after work or feeding the table on a Friday night,
+          we cook with intention — bold flavour, local spirit, zero pretence.
+        </p>
+      </article>
+    </section>
+
+    <div class="announcement">100% recommend (5 reviews) · Always open — pull through anytime</div>
+
+    <section class="menu-preview reveal-on-scroll" id="menu">
+      <div class="container">
+        <p class="section-kicker reveal-on-scroll">La Vama · Kota line-up</p>
+        <div class="menu-header reveal-on-scroll">
+          <h2 class="serif reveal-on-scroll">Six signatures off the wall</h2>
+          <p class="reveal-on-scroll">
+            A taste of our La Vama menu — stacked flavours, fresh produce, and Tsakane energy. See
+            <a href="menu.html" style="color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(156, 122, 67, 0.6)">full menu</a> for all fifteen options.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-item reveal-on-scroll">
+            <div class="menu-meta">
+              <span class="menu-number">01</span>
+              <span>Signature</span>
+            </div>
+            <h3 class="serif">The Voga</h3>
+            <p>Bacon, avocado, bell peppers &amp; feta.</p>
+            <p class="price">R120 · R90</p>
+          </article>
+
+          <article class="menu-item reveal-on-scroll">
+            <div class="menu-meta">
+              <span class="menu-number">02</span>
+              <span>Seafood</span>
+            </div>
+            <h3 class="serif">Something Salmon</h3>
+            <p>Salmon, bell peppers &amp; avocado.</p>
+            <p class="price">R150 · R120</p>
+          </article>
+
+          <article class="menu-item reveal-on-scroll">
+            <div class="menu-meta">
+              <span class="menu-number">03</span>
+              <span>Meaty</span>
+            </div>
+            <h3 class="serif">Voga Pepperoni</h3>
+            <p>Pepperoni, feta &amp; avocado.</p>
+            <p class="price">R120 · R90</p>
+          </article>
+
+          <article class="menu-item reveal-on-scroll">
+            <div class="menu-meta">
+              <span class="menu-number">11</span>
+              <span>Spice</span>
+            </div>
+            <h3 class="serif">Mexicano</h3>
+            <p>Mince, green pepper, onions, garlic &amp; chilli.</p>
+            <p class="price">R135 · R106</p>
+          </article>
+
+          <article class="menu-item reveal-on-scroll">
+            <div class="menu-meta">
+              <span class="menu-number">13</span>
+              <span>Chicken</span>
+            </div>
+            <h3 class="serif">Sweet Chilli Chicken</h3>
+            <p>Sweet chilli chicken, feta &amp; bell peppers.</p>
+            <p class="price">R130 · R100</p>
+          </article>
+
+          <article class="menu-item reveal-on-scroll">
+            <div class="menu-meta">
+              <span class="menu-number">15</span>
+              <span>Sweet &amp; salty</span>
+            </div>
+            <h3 class="serif">Tropicana Bacon &amp; Banana</h3>
+            <p>Bacon &amp; banana — bold combo.</p>
+            <p class="price">R121</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation reveal-on-scroll" id="reserve">
+      <aside class="reservation-left">
+        <div>
+          <h2 class="serif reveal-on-scroll">Reservation</h2>
+          <p class="reveal-on-scroll">
+            Planning a big order, a table for the family, or a celebration? Send your details — we&apos;ll
+            confirm by phone or email.
+          </p>
+        </div>
+        <div class="contact-lines reveal-on-scroll">
+          <span><a href="tel:0108254627" style="color: inherit; text-decoration: none">010 825 4627</a> · phone orders</span>
+          <span>info@lavoga.co.za</span>
+          <span
+            ><a
+              href="https://www.google.com/maps/search/?api=1&amp;query=7785%20Sotho%20Street%2C%20Tsakane%2C%201550%2C%20South%20Africa"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: inherit; text-decoration: none"
+              >7785 Sotho Street, Tsakane, 1550 · directions</a
+            ></span
+          >
+          <span>Walk-ins welcome · always open</span>
+          <span
+            ><a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline"
+              >Uber Eats · delivery</a
+            ></span
+          >
+        </div>
+      </aside>
+
+      <article class="reservation-right reveal-on-scroll">
+        <span class="script reveal-on-scroll">Book Your Evening</span>
+        <h3 class="serif reveal-on-scroll">Request a Table</h3>
+        <form class="reservation-form" id="reservation-form" data-demo-form="reservation">
+          <div>
+            <label for="guest-name">Full Name</label>
+            <input id="guest-name" name="guest-name" type="text" required />
+          </div>
+
+          <div>
+            <label for="guest-email">Email</label>
+            <input id="guest-email" name="guest-email" type="email" required />
+          </div>
+
+          <div>
+            <label for="guest-phone">Phone</label>
+            <input id="guest-phone" name="guest-phone" type="tel" autocomplete="tel" required />
+          </div>
+
+          <div>
+            <label for="guest-date">Date & Time</label>
+            <input id="guest-date" name="guest-date" type="datetime-local" required />
+          </div>
+
+          <div>
+            <label for="guest-count">Guests</label>
+            <input id="guest-count" name="guest-count" type="number" min="1" max="12" required />
+          </div>
+
+          <div>
+            <label for="guest-note">Special Notes</label>
+            <textarea id="guest-note" name="guest-note"></textarea>
+          </div>
+
+          <button type="submit">Confirm Request</button>
+          <p class="demo-form-hint">Preview only — submissions are disabled until launch.</p>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>La Voga Restaurant</span>
+    <span>Tsakane · Kotas &amp; more</span>
+    <span>&copy; 2026 La Voga. All Rights Reserved.</span>
+  </footer>
+
+  <script>
+    const fadeElements = document.querySelectorAll(".fade-up");
+    fadeElements.forEach((element, index) => {
+      setTimeout(() => {
+        element.classList.add("revealed");
+      }, index * 200);
+    });
+
+    const revealElements = document.querySelectorAll(".reveal-on-scroll");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    revealElements.forEach((element) => revealObserver.observe(element));
+
+    const parallaxElements = document.querySelectorAll(".parallax-layer");
+    const handleParallax = () => {
+      const y = window.scrollY;
+      parallaxElements.forEach((element) => {
+        const speed = Number(element.dataset.parallaxSpeed || 0);
+        element.style.transform = "translate3d(0," + y * speed + "px,0)";
+      });
+    };
+    window.addEventListener("scroll", handleParallax, { passive: true });
+
+    const toggleButton = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileLinks = mobileMenu.querySelectorAll("a");
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      toggleButton.setAttribute("aria-expanded", "false");
+      mobileMenu.setAttribute("aria-hidden", "true");
+    };
+
+    toggleButton.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      toggleButton.setAttribute("aria-expanded", String(isOpen));
+      mobileMenu.setAttribute("aria-hidden", String(!isOpen));
+    });
+
+    mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+  </script>
+  <script src="js/site-config.js"></script>
+  <script src="js/demo-mode.js"></script>
+  <script src="js/site-links.js"></script>
+  <script src="js/site-forms.js"></script>
+  <script>
+    LaVogaForms.bindReservationForm("reservation-form", "form-feedback", {
+      name: "guest-name",
+      email: "guest-email",
+      phone: "guest-phone",
+      time: "guest-date",
+      guests: "guest-count",
+      note: "guest-note"
+    });
+  </script>
+</body>
+</html>

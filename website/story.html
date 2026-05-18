@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Voga | Our Story</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/order-strip.css" />
+  <link rel="stylesheet" href="css/demo-mode.css" />
+  <style>
+    :root {
+      --crimson: #c0112a;
+      --ivory: #f7f2ea;
+      --charcoal: #1a1614;
+      --gold: #9c7a43;
+      --crimson-light: #d23a4f;
+      --page-bg: #ffffff;
+      --surface: #f7f2ea;
+      --border-subtle: rgba(26, 22, 20, 0.1);
+      --text-muted: rgba(26, 22, 20, 0.72);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--page-bg);
+      color: var(--charcoal);
+      font-family: "Jost", sans-serif;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 300; color: var(--charcoal); }
+    .script { font-family: "Great Vibes", cursive; letter-spacing: 0; }
+    .container { width: min(1150px, 92%); margin: 0 auto; }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; color: var(--charcoal); text-decoration: none; }
+    .brand-medallion {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(192, 17, 42, 0.35);
+      color: var(--ivory);
+    }
+    .brand-text { font-family: "Great Vibes", cursive; font-size: 1.7rem; }
+    .nav-links { display: flex; gap: 1.7rem; }
+    .nav-links a {
+      color: var(--charcoal);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.72rem;
+    }
+    .nav-links a.active,
+    .nav-links a:hover { color: var(--crimson-light); }
+    .hero { padding: 6.2rem 0 3rem; border-bottom: 1px solid var(--border-subtle); }
+    .kicker { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.7rem; color: var(--gold); margin-bottom: 0.8rem; }
+    .hero h1 { font-size: clamp(3rem, 9vw, 5.5rem); margin-bottom: 0.7rem; }
+    .hero p { max-width: 650px; color: var(--text-muted); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 3rem 0; }
+    .panel-dark {
+      border: 1px solid var(--border-subtle);
+      padding: 2.2rem 1.8rem;
+      background: var(--surface);
+      color: var(--charcoal);
+    }
+    .panel-light { background: var(--page-bg); color: var(--charcoal); padding: 2.2rem 2rem; border: 1px solid var(--border-subtle); }
+    .panel-dark h2,
+    .panel-light h2 { font-size: 2.3rem; margin-bottom: 0.8rem; }
+    .panel-light .script { color: var(--crimson); font-size: 2.5rem; }
+    .timeline { padding: 1rem 0 3rem; }
+    .timeline h2 { font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 1.4rem; }
+    .timeline-list { display: grid; gap: 0.85rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.8rem;
+    }
+    .timeline-year { color: var(--crimson); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    .timeline-copy h3 { font-size: 1.5rem; margin-bottom: 0.2rem; }
+    .timeline-copy p { font-size: 0.84rem; color: var(--text-muted); }
+    .quote { padding: 2rem 0 3rem; text-align: center; background: var(--surface); }
+    .quote p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--charcoal);
+    }
+    .quote span { display: block; margin-top: 0.6rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.7rem; }
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 4vw;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .story-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      footer { flex-direction: column; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><div class="brand-medallion script">L</div><span class="brand-text">La Voga</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a class="active" href="story.html">Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reserve</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="order-strip" role="navigation" aria-label="How to order">
+      <div class="order-strip-inner">
+        <a href="tel:0108254627">Phone · 010&nbsp;825&nbsp;4627</a>
+        <span class="sep">|</span>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=7785%20Sotho%20Street%2C%20Tsakane%2C%201550%2C%20South%20Africa"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Walk-in · Map</a
+        >
+        <span class="sep">|</span>
+        <a href="https://www.ubereats.com/za" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+      </div>
+    </div>
+
+    <section class="hero container">
+      <p class="kicker">Tsakane · Gauteng</p>
+      <h1 class="script">Our Story</h1>
+      <p>La Voga is a South African restaurant built for Tsakane — loud flavour, honest portions, and a crimson brand you can spot from down the street.</p>
+    </section>
+
+    <section class="story-grid container">
+      <article class="panel-dark">
+        <h2>Community First</h2>
+        <p>We cook for neighbours, families, and everyone pulling through after a long day. Good food should feel close to home — never stiff or far away.</p>
+      </article>
+      <article class="panel-light">
+        <span class="script">Local Heart</span>
+        <h2>Flavour with Backbone</h2>
+        <p>From the La Vama kota line-up to grills and sides, every recipe is tuned for how South Africans actually eat: bold, generous, and made to share.</p>
+      </article>
+    </section>
+
+    <section class="timeline container">
+      <h2>Milestones</h2>
+      <div class="timeline-list">
+        <article class="timeline-item"><span class="timeline-year">Roots</span><div class="timeline-copy"><h3>Street-Sharp Beginnings</h3><p>La Voga starts as a small idea: bring premium fillings and consistency to the kota game in the East Rand.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">Growth</span><div class="timeline-copy"><h3>The Menu Grows</h3><p>La Vama expands with crowd favourites — spicy mince lines, chicken combos, and sweet-savoury hits.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">Today</span><div class="timeline-copy"><h3>Tsakane Home</h3><p>7785 Sotho Street becomes the address locals trust for flavour, speed, and a welcoming pass.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">Reviews</span><div class="timeline-copy"><h3>100% Recommend</h3><p>Five-star love from the community — we keep the heat on to match that energy.</p></div></article>
+      </div>
+    </section>
+
+    <section class="quote container">
+      <p>"We are not plating trends — we are feeding Tsakane the way Tsakane deserves."</p>
+      <span>La Voga Team</span>
+    </section>
+  </main>
+
+  <footer><span>La Voga Restaurant</span><span>Our Story</span><span>&copy; 2026 La Voga</span></footer>
+  <script src="js/site-config.js"></script>
+  <script src="js/demo-mode.js"></script>
+  <script src="js/site-links.js"></script>
+</body>
+</html>
