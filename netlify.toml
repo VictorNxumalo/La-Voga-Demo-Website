@@ -1,9 +1,13 @@
-# La Voga public demo — static site only (not the Next.js staff app)
+# Deploy ONLY the static La Voga site in website/ — not the Next.js staff app at repo root.
 [build]
-  publish = "website"
+  base = "website"
+  publish = "."
   command = ""
 
-# Optional: pretty URLs without .html (Netlify serves files as-is by default)
+[build.environment]
+  # Prevent Netlify from running the Next.js framework build on this site
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
 [[headers]]
   for = "/*"
   [headers.values]

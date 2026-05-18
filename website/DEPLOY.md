@@ -24,15 +24,33 @@ The repo includes **`netlify.toml`** at the root so Netlify publishes **`website
 
 ### If you still see “Restaurant Management System”
 
-Netlify is serving the **wrong folder** (repo root / Next.js). Fix in the Netlify UI:
+Netlify is auto-building **Next.js** from the repo root (`package.json`). You must turn that off.
+
+**A. Netlify UI (required)**
 
 1. **Site configuration** → **Build & deploy** → **Build settings** → **Edit settings**
-2. Set **Base directory** to *(leave blank)*
-3. Set **Publish directory** to **`website`**
-4. Clear **Build command** (leave empty)
-5. **Save** → **Deploys** → **Trigger deploy** → **Clear cache and deploy site**
+2. **Runtime / Framework:** choose **Not set** or **None** (not Next.js)
+3. **Base directory:** `website`
+4. **Publish directory:** `.` (a single dot — means “this folder”, i.e. `website`)
+5. **Build command:** leave **completely empty**
+6. **Save**
 
-After redeploy, `lavoga.netlify.app` should show the La Voga homepage (hero banner, crimson branding), not the staff portal.
+**B. Redeploy with cache cleared**
+
+1. **Deploys** → **Trigger deploy** → **Clear cache and deploy site**
+2. Wait until the deploy log shows **no** `next build` or `npm run build`
+
+**C. Confirm in the deploy log**
+
+You should see something like:
+
+- Base directory: `website`
+- Publish directory: `website` or `.`
+- No Next.js plugin
+
+**Correct result:** La Voga homepage with hero image and red **Preview** ribbon at the top.
+
+**Wrong result:** “Restaurant Management System” with Sign in / Manager cards — still the staff app; repeat steps A–B.
 
 ## Before you email the link
 
