@@ -1,0 +1,11 @@
+# La Voga public demo — static site only (not the Next.js staff app)
+[build]
+  publish = "website"
+  command = ""
+
+# Optional: pretty URLs without .html (Netlify serves files as-is by default)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"

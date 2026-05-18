@@ -14,10 +14,25 @@ Your live URL will look like `https://your-project.vercel.app`.
 
 ## Deploy on Netlify
 
-1. **Add new site** → Import from Git.
-2. **Base directory:** `website`
-3. **Build command:** leave empty
-4. **Publish directory:** `.` (or `website` if base dir is repo root)
+The repo includes **`netlify.toml`** at the root so Netlify publishes **`website/`** (the La Voga HTML site), not the Next.js staff app.
+
+1. **Add new site** → Import from Git → select **La-Voga-Demo-Website**.
+2. Netlify should auto-detect:
+   - **Publish directory:** `website`
+   - **Build command:** *(empty)*
+3. Deploy.
+
+### If you still see “Restaurant Management System”
+
+Netlify is serving the **wrong folder** (repo root / Next.js). Fix in the Netlify UI:
+
+1. **Site configuration** → **Build & deploy** → **Build settings** → **Edit settings**
+2. Set **Base directory** to *(leave blank)*
+3. Set **Publish directory** to **`website`**
+4. Clear **Build command** (leave empty)
+5. **Save** → **Deploys** → **Trigger deploy** → **Clear cache and deploy site**
+
+After redeploy, `lavoga.netlify.app` should show the La Voga homepage (hero banner, crimson branding), not the staff portal.
 
 ## Before you email the link
 
